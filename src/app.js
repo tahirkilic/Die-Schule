@@ -2,7 +2,7 @@ import { topics, labels, ui } from './content.de.js';
 import { grades, roundSizes, createRound, startGame, submitAnswer, advance, missedQuestions } from './game.js';
 
 const root = document.querySelector('#app');
-const keys = { grade: 'die-schule-grade', best: 'die-schule-best' };
+const keys = { grade: 'die-schule-grade', best: 'die-schule-best-lernwoerter-auslautverhaertung' };
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }

@@ -1,4 +1,4 @@
-const CACHE = 'die-schule-v1';
+const CACHE = 'die-schule-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './src/styles.css',
   './src/content.de.js', './src/game.js', './src/app.js', './assets/icon-192.png', './assets/icon-512.png',

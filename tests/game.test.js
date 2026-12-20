@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { topics, nouns, syllableWords, adjectives, wordClasses } from '../src/content.de.js';
+import { topics, learningWords, nouns, syllableWords, adjectives, wordClasses } from '../src/content.de.js';
 import { createRound, grades, isCorrect, startGame, submitAnswer, advance, missedQuestions, roundSizes } from '../src/game.js';
 
 const rng = seed => () => {
@@ -27,6 +27,47 @@ test('all topics and grade levels generate full, unique, valid rounds', () => {
   }
 });
 
+const expectedWords = [
+  'wild', 'gesund', 'geduldig', 'Sieb', 'lustig', 'Hand', 'Kleid', 'gewaltig', 'Kind',
+  'Schrank', 'Rad', 'Dieb', 'durstig', 'Wand', 'Wald', 'Zwerg', 'hungrig', 'Berg', 'fremd',
+  'Magnet', 'Land', 'Ding', 'Korb', 'rund', 'Käfig', 'traurig', 'Wind', 'krank',
+];
+
+test('the only learning words are the exact 28 worksheet entries', () => {
+  assert.deepEqual(learningWords.map(entry => entry.word), expectedWords);
+  assert.equal(new Set(expectedWords).size, 28);
+  assert.equal(nouns.length, 17);
+  assert.equal(adjectives.length, 11);
+  assert.deepEqual(wordClasses.map(([word]) => word), expectedWords);
+  assert.deepEqual(syllableWords.map(([word]) => word), expectedWords);
+});
+
+test('each grade practices every appropriate worksheet word, with no outside vocabulary', () => {
+  const pools = {
+    'word-class': expectedWords,
+    article: nouns.map(([word]) => word),
+    plural: nouns.map(([word]) => word),
+    syllables: expectedWords,
+    comparison: adjectives.map(([word]) => word),
+    mixed: expectedWords,
+  };
+  for (const grade of grades) for (const [topic, words] of Object.entries(pools)) {
+    const seen = new Set();
+    for (let seed = 0; seed < 100; seed++) {
+      for (const question of createRound(topic, grade, rng(seed))) {
+        const word = question.id.split(':')[1];
+        assert.ok(words.includes(word), question.id);
+        seen.add(word);
+        if (question.topic === 'word-class') {
+          assert.deepEqual([...question.options].sort(), ['Adjektiv', 'Nomen']);
+          assert.equal(question.context, undefined);
+        }
+      }
+    }
+    assert.deepEqual([...seen].sort(), [...words].sort(), `${grade}: ${topic}`);
+  }
+});
+
 test('curated content is internally consistent', () => {
   assert.ok(nouns.every(([word, article, plural, distractors, grade, alternatives = []]) =>
     word && ['der','die','das'].includes(article) && plural && grades.includes(grade)
@@ -34,24 +75,39 @@ test('curated content is internally consistent', () => {
   for (const [word, parts, distractors] of syllableWords) {
     assert.equal(parts.join(''), word);
     assert.ok(parts.every(part => part.length));
+    assert.equal(new Set(distractors).size, 2);
     assert.ok(distractors.every(option => option.replaceAll('-', '') === word && option !== parts.join('-')));
   }
   assert.ok(adjectives.every(([positive, comparative, superlative, grade]) =>
     positive && comparative && superlative.startsWith('am ') && grades.includes(grade)));
-  assert.ok(wordClasses.every(([word, before, after, type, grade, explanation]) =>
-    word && before && after && type && grades.includes(grade) && explanation));
+  assert.ok(wordClasses.every(([word, type, grade]) =>
+    word && ['Nomen','Adjektiv'].includes(type) && grades.includes(grade)));
 });
 
 test('answers accept equivalent optional article, am, case, and Unicode normalization', () => {
-  const plural = { answers: ['Häuser'], allowPluralArticle: true };
-  assert.ok(isCorrect(plural, '  die HÄUSER  '));
-  assert.ok(isCorrect(plural, 'Häuser'));
-  assert.ok(!isCorrect(plural, 'der Häuser'));
-  const highest = { answers: ['am größten'], allowAm: true };
-  assert.ok(isCorrect(highest, 'AM   GRÖßTEN'));
-  assert.ok(isCorrect(highest, 'größten'));
-  assert.ok(!isCorrect(highest, 'größer'));
-  assert.ok(isCorrect({ answers: ['Atlanten','Atlasse'], allowPluralArticle: true }, 'die Atlasse'));
+  const plural = { answers: ['Hände'], allowPluralArticle: true };
+  assert.ok(isCorrect(plural, '  die HÄNDE  '));
+  assert.ok(isCorrect(plural, 'Hände'));
+  assert.ok(!isCorrect(plural, 'der Hände'));
+  const highest = { answers: ['am kränksten'], allowAm: true };
+  assert.ok(isCorrect(highest, 'AM   KRÄNKSTEN'));
+  assert.ok(isCorrect(highest, 'kränksten'));
+  assert.ok(!isCorrect(highest, 'kränker'));
+  const questions = Array.from({ length: 60 }, (_, i) => [
+    ...createRound('plural', 4, rng(i)),
+    ...createRound('comparison', 4, rng(i)),
+  ]).flat();
+  const magnet = questions.find(q => q.id === 'plural:Magnet');
+  assert.ok(isCorrect(magnet, 'die Magneten'));
+  assert.ok(isCorrect(magnet, 'Magnete'));
+  const land = questions.find(q => q.id === 'plural:Land');
+  assert.ok(isCorrect(land, 'Lande'));
+  const ding = questions.find(q => q.id === 'plural:Ding');
+  assert.ok(isCorrect(ding, 'Dinger'));
+  const healthyComparative = questions.find(q => q.id === 'comparison:gesund' && !q.allowAm);
+  const healthySuperlative = questions.find(q => q.id === 'comparison:gesund' && q.allowAm);
+  assert.ok(isCorrect(healthyComparative, 'gesunder'));
+  assert.ok(isCorrect(healthySuperlative, 'am gesundesten'));
 });
 
 test('score, streak, progress, completion, and mistakes are reliable', () => {

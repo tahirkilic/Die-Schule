@@ -1,7 +1,7 @@
 # die schule
 
 An offline-capable, German-language school practice web app. The first page is
-**Wort-Abenteuer**, a grammar and vocabulary game for grades 2–4.
+**Wort-Abenteuer**, a grammar and vocabulary game for grades 2–4 using exclusively the 28 learning words from the Auslautverhärtung worksheet. Its word-class questions cover nouns and adjectives because the worksheet contains no verbs.
 
 ## Run locally
 
@@ -35,8 +35,7 @@ content consistency, equivalent answers, scoring, streaks and review.
 - `src/styles.css`: responsive, touch-friendly layouts
 - `sw.js`: versioned offline cache of the entire learning experience
 
-To add exercises, extend the appropriate curated pool with a minimum grade.
-For new topics, add the content definition, a pool and a question builder.
+The active worksheet vocabulary is defined in one list in `src/content.de.js`. All topic pools are derived from that list. Grade levels change question formats rather than introducing additional vocabulary. For new topics, add the content definition, a pool and a question builder.
 The shared round and scoring logic does not need to change. Increase the service
 worker cache version whenever app files change, so installed copies receive the
 updated content together.

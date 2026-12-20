@@ -17,7 +17,7 @@ test('service worker precaches all essential local files and serves offline navi
       }
     }}),
     match: async path => cached.get(path),
-    keys: async () => ['die-schule-v1', 'unrelated'],
+    keys: async () => ['die-schule-v2', 'unrelated'],
     delete: async () => { throw Error('Current and unrelated caches must not be deleted'); },
   };
   const self = {

@@ -34,11 +34,10 @@ function buildQuestion(topic, entry, grade, index, random) {
   const common = { topic, id: `${topic}:${entry[0]}`, mode: 'choice' };
   switch (topic) {
     case 'word-class': {
-      const [word, before, after, answer, , explanation] = entry;
-      const all = labels.wordClassOptions.slice(0, grade === 2 ? 3 : grade === 3 ? 5 : 7);
-      const distractors = shuffle(all.filter(value => value !== answer), random).slice(0, grade === 2 ? 2 : 3);
-      return { ...common, prompt: labels.wordClass, word, context: [before, after], answers: [answer],
-        options: choices(answer, distractors, random), explanation };
+      const [word, answer] = entry;
+      return { ...common, prompt: labels.wordClass, word, answers: [answer],
+        options: shuffle(labels.wordClassOptions, random),
+        explanation: labels.wordClassExplanation(word, answer) };
     }
     case 'article': {
       const [word, answer] = entry;
@@ -46,12 +45,12 @@ function buildQuestion(topic, entry, grade, index, random) {
         explanation: labels.articleExplanation(word, answer) };
     }
     case 'plural': {
-      const [word, article, answer, distractors, , alternatives = []] = entry;
-      const typed = grade >= 3 && index % 2 === 1;
+      const [word, article, answer, distractors, , alternatives = [], note = ''] = entry;
+      const typed = grade === 4 || (grade === 3 && index % 2 === 1);
       return { ...common, prompt: typed ? labels.pluralInput : labels.plural, word: `${article} ${word}`,
         answers: [answer, ...alternatives], allowPluralArticle: true, mode: typed ? 'input' : 'choice',
         options: choices(answer, distractors, random),
-        explanation: labels.pluralExplanation(article, word, answer, alternatives) };
+        explanation: labels.pluralExplanation(article, word, answer, alternatives, note) };
     }
     case 'syllables': {
       const [word, syllables, distractors] = entry;
@@ -64,22 +63,22 @@ function buildQuestion(topic, entry, grade, index, random) {
         explanation: labels.syllableExplanation(syllables) };
     }
     case 'comparison': {
-      const [word, comparative, superlative, , badComparative, badSuperlative] = entry;
+      const [word, comparative, superlative, , comparativeAlternatives, superlativeAlternatives] = entry;
       const highest = index % 2 === 1;
       const answer = highest ? superlative : comparative;
-      const typed = grade >= 3 && index % 3 === 2;
+      const typed = grade === 4 || (grade === 3 && index % 3 === 2);
       return { ...common, prompt: typed ? labels.comparisonInput : highest ? labels.superlative : labels.comparative,
-        word, steps: [word, highest ? comparative : null, highest ? null : superlative], answers: [answer],
+        word, steps: [word, highest ? comparative : null, highest ? null : superlative], answers: [answer, ...(highest ? superlativeAlternatives : comparativeAlternatives)],
         mode: typed ? 'input' : 'choice', allowAm: highest,
-        options: choices(answer, highest ? [badSuperlative, comparative] : [badComparative, superlative], random),
-        explanation: labels.comparisonExplanation(word, comparative, superlative) };
+        options: choices(answer, highest ? [word, comparative] : [word, superlative], random),
+        explanation: labels.comparisonExplanation(word, comparative, superlative, comparativeAlternatives, superlativeAlternatives) };
     }
     default: throw new Error('Unknown topic');
   }
 }
 
 const pools = {
-  'word-class': [wordClasses, 4], article: [nouns, 4], plural: [nouns, 4],
+  'word-class': [wordClasses, 2], article: [nouns, 4], plural: [nouns, 4],
   syllables: [syllableWords, 3], comparison: [adjectives, 3],
 };
 

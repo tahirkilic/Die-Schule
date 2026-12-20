@@ -3,7 +3,7 @@
   "name": "die schule – Wort-Abenteuer",
   "short_name": "die schule",
   "lang": "de-DE",
-  "description": "Deutsch spielerisch üben",
+  "description": "Deutsch spielerisch üben: 28 Lernwörter zur Auslautverhärtung",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

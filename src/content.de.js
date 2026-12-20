@@ -1,108 +1,71 @@
-// German learning content. Grade is the minimum recommended grade.
+// German learning content and localized user-facing text.
 export const topics = [
-  { id: 'word-class', title: 'Wortarten', subtitle: 'Nomen, Verben & Co.', icon: '🔤', color: 'violet' },
+  { id: 'word-class', title: 'Wortarten', subtitle: 'Nomen oder Adjektiv?', icon: '🔤', color: 'violet' },
   { id: 'plural', title: 'Einzahl & Mehrzahl', subtitle: 'Aus eins wird viel', icon: '🍎', color: 'coral' },
   { id: 'article', title: 'Artikel', subtitle: 'der, die oder das?', icon: '🧩', color: 'blue' },
   { id: 'syllables', title: 'Silben', subtitle: 'Wörter in Teile zerlegen', icon: '👏', color: 'mint' },
-  { id: 'comparison', title: 'Steigerung', subtitle: 'groß, größer, am größten', icon: '🏔️', color: 'amber' },
+  { id: 'comparison', title: 'Steigerung', subtitle: 'wild, wilder, am wildesten', icon: '🏔️', color: 'amber' },
 ];
 
-export const wordClasses = [
-  // [word, sentence parts (before/after), class, minimum grade, explanation]
-  ['Hund', 'Der', 'bellt laut.', 'Nomen', 2, 'Ein Hund ist ein Tier. Nomen schreibt man groß.'],
-  ['Blume', 'Die', 'blüht.', 'Nomen', 2, 'Blume ist der Name einer Pflanze. Nomen schreibt man groß.'],
-  ['Buch', 'Ich lese ein', '.', 'Nomen', 2, 'Buch bezeichnet einen Gegenstand. Nomen schreibt man groß.'],
-  ['rennt', 'Mia', 'schnell.', 'Verb', 2, 'Rennen beschreibt, was Mia tut.'],
-  ['schläft', 'Der Hund', '.', 'Verb', 2, 'Schlafen beschreibt, was der Hund tut.'],
-  ['malen', 'Wir', 'ein Bild.', 'Verb', 2, 'Malen sagt, was wir tun.'],
-  ['weich', 'Das Kissen ist', '.', 'Adjektiv', 2, 'Weich beschreibt, wie das Kissen ist.'],
-  ['bunt', 'Das Bild ist', '.', 'Adjektiv', 2, 'Bunt beschreibt, wie das Bild aussieht.'],
-  ['kalt', 'Das Wasser ist', '.', 'Adjektiv', 2, 'Kalt beschreibt, wie das Wasser ist.'],
-  ['die', 'Ich sehe', 'Katze.', 'Artikel', 3, 'Die ist ein Begleiter des Nomens Katze.'],
-  ['ein', 'Tom hat', 'Fahrrad.', 'Artikel', 3, 'Ein ist ein unbestimmter Artikel.'],
-  ['wir', 'Heute gehen', 'wandern.', 'Pronomen', 3, 'Wir steht für mehrere Personen.'],
-  ['sie', 'Mia liest, weil', 'Bücher mag.', 'Pronomen', 3, 'Sie steht hier für Mia.'],
-  ['freuen', 'Wir', 'uns auf die Ferien.', 'Verb', 3, 'Sich freuen ist ein Verb. Es beschreibt, was wir empfinden.'],
-  ['Freude', 'Sie hüpft vor', '.', 'Nomen', 3, 'Auch Gefühle wie Freude können Nomen sein.'],
-  ['unter', 'Der Ball liegt', 'dem Tisch.', 'Präposition', 4, 'Unter zeigt hier, wo etwas liegt.'],
-  ['neben', 'Das Rad steht', 'der Tür.', 'Präposition', 4, 'Neben beschreibt hier eine Lage.'],
-  ['und', 'Lena', 'Tom spielen.', 'Konjunktion', 4, 'Und verbindet hier zwei Namen.'],
-  ['weil', 'Wir bleiben drin,', 'es regnet.', 'Konjunktion', 4, 'Weil verbindet Sätze und nennt einen Grund.'],
-  ['mutig', 'Die Heldin ist', '.', 'Adjektiv', 4, 'Mutig beschreibt eine Eigenschaft.'],
+// The exact 28 learning words from the Auslautverhärtung worksheet, in its original order.
+// Every class uses this same vocabulary; difficulty changes the exercise format, not the word list.
+const noun = (word, syllables, article, plural, distractors, alternatives = [], note = '') =>
+  ({ word, syllables, type: 'Nomen', article, plural, distractors, alternatives, note });
+const adjective = (word, syllables, comparative, superlative, comparativeAlternatives = [], superlativeAlternatives = []) =>
+  ({ word, syllables, type: 'Adjektiv', comparative, superlative, comparativeAlternatives, superlativeAlternatives });
+
+export const learningWords = [
+  adjective('wild', ['wild'], 'wilder', 'am wildesten'),
+  adjective('gesund', ['ge', 'sund'], 'gesünder', 'am gesündesten', ['gesunder'], ['am gesundesten']),
+  adjective('geduldig', ['ge', 'dul', 'dig'], 'geduldiger', 'am geduldigsten'),
+  noun('Sieb', ['Sieb'], 'das', 'Siebe', ['Siebs', 'Sieber']),
+  adjective('lustig', ['lus', 'tig'], 'lustiger', 'am lustigsten'),
+  noun('Hand', ['Hand'], 'die', 'Hände', ['Hande', 'Handen']),
+  noun('Kleid', ['Kleid'], 'das', 'Kleider', ['Kleide', 'Kleids']),
+  adjective('gewaltig', ['ge', 'wal', 'tig'], 'gewaltiger', 'am gewaltigsten'),
+  noun('Kind', ['Kind'], 'das', 'Kinder', ['Kinde', 'Kindes']),
+  noun('Schrank', ['Schrank'], 'der', 'Schränke', ['Schranke', 'Schranks']),
+  noun('Rad', ['Rad'], 'das', 'Räder', ['Rade', 'Rads']),
+  noun('Dieb', ['Dieb'], 'der', 'Diebe', ['Diebs', 'Dieber']),
+  adjective('durstig', ['durs', 'tig'], 'durstiger', 'am durstigsten'),
+  noun('Wand', ['Wand'], 'die', 'Wände', ['Wande', 'Wands']),
+  noun('Wald', ['Wald'], 'der', 'Wälder', ['Walde', 'Walds']),
+  noun('Zwerg', ['Zwerg'], 'der', 'Zwerge', ['Zwergs', 'Zwergen']),
+  adjective('hungrig', ['hung', 'rig'], 'hungriger', 'am hungrigsten'),
+  noun('Berg', ['Berg'], 'der', 'Berge', ['Bergs', 'Bergen']),
+  adjective('fremd', ['fremd'], 'fremder', 'am fremdesten'),
+  noun('Magnet', ['Ma', 'gnet'], 'der', 'Magnete', ['Magnets', 'Magnetes'], ['Magneten']),
+  noun('Land', ['Land'], 'das', 'Länder', ['Lands', 'Landen'], ['Lande'], '„Lande“ ist eine seltene, dichterische Mehrzahl.'),
+  noun('Ding', ['Ding'], 'das', 'Dinge', ['Dings', 'Dingen'], ['Dinger'], '„Dinger“ ist umgangssprachlich.'),
+  noun('Korb', ['Korb'], 'der', 'Körbe', ['Korbe', 'Korbs']),
+  adjective('rund', ['rund'], 'runder', 'am rundesten'),
+  noun('Käfig', ['Kä', 'fig'], 'der', 'Käfige', ['Käfigs', 'Käfiger']),
+  adjective('traurig', ['trau', 'rig'], 'trauriger', 'am traurigsten'),
+  noun('Wind', ['Wind'], 'der', 'Winde', ['Winds', 'Winder']),
+  adjective('krank', ['krank'], 'kränker', 'am kränksten'),
 ];
 
-export const nouns = [
-  // [singular, article, plural, plausible incorrect plural forms, minimum grade]
-  ['Hund', 'der', 'Hunde', ['Hunden', 'Hünder'], 2],
-  ['Katze', 'die', 'Katzen', ['Katze', 'Kätzer'], 2],
-  ['Auto', 'das', 'Autos', ['Autoen', 'Auten'], 2],
-  ['Blume', 'die', 'Blumen', ['Blumes', 'Blümer'], 2],
-  ['Buch', 'das', 'Bücher', ['Buche', 'Bucher'], 2],
-  ['Apfel', 'der', 'Äpfel', ['Apfeln', 'Apfels'], 2],
-  ['Haus', 'das', 'Häuser', ['Hausen', 'Hause'], 2],
-  ['Ball', 'der', 'Bälle', ['Ball', 'Balls'], 2],
-  ['Tisch', 'der', 'Tische', ['Tischen', 'Tischer'], 2],
-  ['Schule', 'die', 'Schulen', ['Schules', 'Schüler'], 2],
-  ['Kind', 'das', 'Kinder', ['Kinde', 'Kindern'], 2],
-  ['Baum', 'der', 'Bäume', ['Baumen', 'Bäumer'], 2],
-  ['Maus', 'die', 'Mäuse', ['Mausen', 'Mäuser'], 3],
-  ['Stuhl', 'der', 'Stühle', ['Stuhlen', 'Stühler'], 3],
-  ['Brot', 'das', 'Brote', ['Broter', 'Bröter'], 3],
-  ['Schlüssel', 'der', 'Schlüssel', ['Schlüsseln', 'Schlüssels'], 3],
-  ['Gabel', 'die', 'Gabeln', ['Gabels', 'Gäbel'], 3],
-  ['Museum', 'das', 'Museen', ['Museums', 'Museume'], 4],
-  ['Kaktus', 'der', 'Kakteen', ['Kaktuse', 'Kakteenes'], 4, ['Kaktusse']],
-  ['Ergebnis', 'das', 'Ergebnisse', ['Ergebnisen', 'Ergebnise'], 4],
-  ['Insel', 'die', 'Inseln', ['Insels', 'Inselen'], 4],
-  ['Atlas', 'der', 'Atlanten', ['Atlasen', 'Atlantenen'], 4, ['Atlasse']],
-];
+// Generate only incorrect divisions of the same word (never introduce another learning word).
+function divisionDistractors(word, parts) {
+  const correct = parts.join('-');
+  const possible = [word, ...Array.from({ length: word.length - 1 }, (_, index) =>
+    word.slice(0, index + 1) + '-' + word.slice(index + 1))];
+  return possible.filter(value => value !== correct).slice(0, 2);
+}
 
-export const syllableWords = [
-  // [word, syllables, incorrect divisions, minimum grade]
-  ['Hase', ['Ha','se'], ['Has-e', 'H-a-se'], 2],
-  ['Banane', ['Ba','na','ne'], ['Ban-an-e', 'Ba-nane'], 2],
-  ['Schule', ['Schu','le'], ['Schul-e', 'Sch-ule'], 2],
-  ['Tomate', ['To','ma','te'], ['Tom-a-te', 'To-mate'], 2],
-  ['Oma', ['O','ma'], ['Om-a', 'Oma'], 2],
-  ['Schuh', ['Schuh'], ['Sch-uh', 'Schu-h'], 2],
-  ['Blume', ['Blu','me'], ['Blum-e', 'Bl-ume'], 2],
-  ['Elefant', ['E','le','fant'], ['El-e-fant', 'Ele-fant'], 2],
-  ['Regen', ['Re','gen'], ['Reg-en', 'Rege-n'], 2],
-  ['Kuchen', ['Ku','chen'], ['Kuch-en', 'Kuc-hen'], 2],
-  ['Papagei', ['Pa','pa','gei'], ['Pap-a-gei', 'Pa-pagei'], 3],
-  ['Regenbogen', ['Re','gen','bo','gen'], ['Reg-en-bo-gen', 'Regen-bo-gen'], 3],
-  ['Telefon', ['Te','le','fon'], ['Tel-e-fon', 'Te-lef-on'], 3],
-  ['Kamera', ['Ka','me','ra'], ['Kam-e-ra', 'Ka-mer-a'], 3],
-  ['Tomatensalat', ['To','ma','ten','sa','lat'], ['Tom-a-ten-sa-lat', 'To-ma-ten-sal-at'], 4],
-  ['Abenteuer', ['A','ben','teu','er'], ['Ab-en-teu-er', 'A-ben-teuer'], 4],
-  ['Kapitän', ['Ka','pi','tän'], ['Kap-i-tän', 'Ka-pit-än'], 4],
-  ['Wasserflasche', ['Was','ser','fla','sche'], ['Wa-sser-fla-sche', 'Was-ser-flas-che'], 4],
-  ['Schmetterling', ['Schmet','ter','ling'], ['Schme-tter-ling', 'Schmet-terl-ing'], 4],
-];
-
-export const adjectives = [
-  // [positive, comparative, superlative with am, minGrade, wrong comparative, wrong superlative]
-  ['klein', 'kleiner', 'am kleinsten', 2, 'kleinster', 'am kleiner'],
-  ['schnell', 'schneller', 'am schnellsten', 2, 'schnellsten', 'am schneller'],
-  ['langsam', 'langsamer', 'am langsamsten', 2, 'langsamsten', 'am langsamer'],
-  ['laut', 'lauter', 'am lautesten', 2, 'lautesten', 'am lauter'],
-  ['leise', 'leiser', 'am leisesten', 2, 'leisesten', 'am leiser'],
-  ['schön', 'schöner', 'am schönsten', 2, 'schönsten', 'am schöner'],
-  ['groß', 'größer', 'am größten', 2, 'großer', 'am größer'],
-  ['alt', 'älter', 'am ältesten', 2, 'alter', 'am älter'],
-  ['warm', 'wärmer', 'am wärmsten', 3, 'warmer', 'am wärmer'],
-  ['jung', 'jünger', 'am jüngsten', 3, 'junger', 'am jünger'],
-  ['hoch', 'höher', 'am höchsten', 3, 'hocher', 'am höher'],
-  ['dunkel', 'dunkler', 'am dunkelsten', 3, 'dunkelsten', 'am dunkler'],
-  ['gut', 'besser', 'am besten', 4, 'guter', 'am guter'],
-  ['stark', 'stärker', 'am stärksten', 4, 'starker', 'am stärker'],
-  ['nah', 'näher', 'am nächsten', 4, 'naher', 'am näher'],
-  ['teuer', 'teurer', 'am teuersten', 4, 'teuersten', 'am teurer'],
-];
+export const wordClasses = learningWords.map(({ word, type }) => [word, type, 2]);
+export const nouns = learningWords.filter(entry => entry.type === 'Nomen')
+  .map(({ word, article, plural, distractors, alternatives, note }) =>
+    [word, article, plural, distractors, 2, alternatives, note]);
+export const syllableWords = learningWords.map(({ word, syllables }) =>
+  [word, syllables, divisionDistractors(word, syllables), 2]);
+export const adjectives = learningWords.filter(entry => entry.type === 'Adjektiv')
+  .map(({ word, comparative, superlative, comparativeAlternatives, superlativeAlternatives }) =>
+    [word, comparative, superlative, 2, comparativeAlternatives, superlativeAlternatives]);
 
 export const labels = {
   title: 'Wort-Abenteuer',
-  intro: 'Trainiere dein Sprachgefühl und sammle Sterne!',
+  intro: 'Trainiere deine 28 Lernwörter zur Auslautverhärtung und sammle Sterne!',
   chooseGrade: 'Deine Klasse',
   grade: grade => `${grade}. Klasse`,
   chooseTopic: 'Wähle dein Spiel',
@@ -113,7 +76,7 @@ export const labels = {
   score: 'Sterne',
   streak: 'In Folge',
   progress: (current, total) => `Aufgabe ${current} von ${total}`,
-  wordClass: 'Welche Wortart hat das markierte Wort?',
+  wordClass: 'Welche Wortart hat dieses Lernwort?',
   article: 'Welcher bestimmte Artikel passt?',
   plural: 'Wie heißt die Mehrzahl?',
   pluralInput: 'Schreibe die Mehrzahl (mit oder ohne „die“).',
@@ -143,11 +106,14 @@ export const labels = {
   offlineUnavailable: 'Offline-Speicherung ist in diesem Browser nicht verfügbar.',
   missingAnswer: 'Gib zuerst eine Antwort ein.',
   articleExplanation: (word, answer) => `Der bestimmte Artikel von „${word}“ ist „${answer}“: ${answer} ${word}.`,
-  pluralExplanation: (article, word, answer, alternatives) => `Einzahl: ${article} ${word}. Mehrzahl: die ${answer}.${alternatives.length ? ` Auch „die ${alternatives.join('“, „die ')}“ ist richtig.` : ''}`,
+  pluralExplanation: (article, word, answer, alternatives, note) => `Einzahl: ${article} ${word}. Mehrzahl: die ${answer}.${alternatives.length ? ` Auch „die ${alternatives.join('“, „die ')}“ ist richtig.` : ''}${note ? ` ${note}` : ''}`,
   syllableExplanation: syllables => `${syllables.join(' – ')} hat ${syllables.length} ${syllables.length === 1 ? 'Sprechsilbe' : 'Sprechsilben'}. Sprich das Wort langsam und klatsche mit!`,
-  comparisonExplanation: (word, comparative, superlative) => `Grundform: ${word}. Höherform: ${comparative}. Höchstform: ${superlative}.`,
-  wordClassOptions: ['Nomen', 'Verb', 'Adjektiv', 'Artikel', 'Pronomen', 'Präposition', 'Konjunktion'],
-  classHint: { Nomen: 'Namenwort', Verb: 'Tunwort', Adjektiv: 'Wiewort', Artikel: 'Begleiter', Pronomen: 'Fürwort', Präposition: 'Verhältniswort', Konjunktion: 'Bindewort' },
+  comparisonExplanation: (word, comparative, superlative, comparativeAlternatives, superlativeAlternatives) => `Grundform: ${word}. Höherform: ${comparative}. Höchstform: ${superlative}.${comparativeAlternatives.length || superlativeAlternatives.length ? ` Seltener sind auch „${[...comparativeAlternatives, ...superlativeAlternatives].join('“, „')}“ richtig.` : ''}`,
+  wordClassOptions: ['Nomen', 'Adjektiv'],
+  wordClassExplanation: (word, type) => type === 'Nomen'
+    ? `„${word}“ ist ein Nomen (Namenwort). Du kannst einen Artikel davor setzen. Nomen schreibt man groß.`
+    : `„${word}“ ist ein Adjektiv (Wiewort). Es beschreibt eine Eigenschaft. Adjektive schreibt man normalerweise klein.`,
+  classHint: { Nomen: 'Namenwort', Adjektiv: 'Wiewort' },
 };
 
 export const ui = {
