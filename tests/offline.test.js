@@ -9,7 +9,9 @@ test('service worker precaches all essential local files and serves offline navi
   const base = new URL('../', import.meta.url);
   const caches = {
     open: async () => ({ addAll: async assets => {
-      for (const asset of assets) {
+      for (const request of assets) {
+        assert.equal(request.cache, 'reload');
+        const asset = './' + new URL(request.url).pathname.replace(/^\/Die-Schule\//, '');
         const path = asset === './' ? './index.html' : asset;
         const url = new URL(path, base);
         await access(url);
@@ -21,13 +23,13 @@ test('service worker precaches all essential local files and serves offline navi
     delete: async () => { throw Error('Current and unrelated caches must not be deleted'); },
   };
   const self = {
-    location: { origin: 'https://example.test' },
+    location: { origin: 'https://example.test', href: 'https://example.test/Die-Schule/sw.js' },
     addEventListener: (type, handler) => { handlers[type] = handler; },
     skipWaiting: async () => {},
     clients: { claim: async () => {} },
   };
   runInNewContext(await readFile(new URL('sw.js', base), 'utf8'), {
-    self, caches, URL, fetch: async () => { throw Error('Offline'); },
+    self, caches, URL, Request, fetch: async () => { throw Error('Offline'); },
   });
   let done;
   handlers.install({ waitUntil: promise => { done = promise; } });
@@ -38,7 +40,7 @@ test('service worker precaches all essential local files and serves offline navi
   handlers.activate({ waitUntil: promise => { done = promise; } });
   await done;
   handlers.fetch({
-    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/' },
+    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/Die-Schule/' },
     respondWith: promise => { done = promise; },
   });
   assert.equal(await done, cached.get('./index.html'));
