@@ -1,6 +1,6 @@
 # die schule
 
-An offline-capable, German-language school practice web app. The first page is
+An offline-capable, German-language school practice web app. Grade 2 includes number sense to 100, crossing ten, seven calculation strategies, alphabet practice, word sorting, a 266-entry dictionary, two practice papers and daily review. The original game is
 **Wort-Abenteuer**, a grammar and vocabulary game for grades 2–4 using exclusively the 28 learning words from the Auslautverhärtung worksheet. Its word-class questions cover nouns and adjectives because the worksheet contains no verbs.
 
 ## Run locally
@@ -13,7 +13,7 @@ npm start
 
 Open http://localhost:8000. Wait for the offline-ready message before disconnecting.
 On iPhone, the page can be added to the Home Screen from Safari's Share menu.
-Only the chosen grade and completed-round best scores are stored locally;
+The device stores grade, best scores, topic totals, achievements, last daily completion and up to 40 missed prompts for review. No typed answers are saved;
 there is no account, tracking, or network API.
 
 ## Test
@@ -24,6 +24,8 @@ npm test
 
 The tests cover question generation for each grade and topic, mixed rounds,
 content consistency, equivalent answers, scoring, streaks, review, offline caching, and the production build.
+
+The mobile smoke test runs when Google Chrome is installed at /usr/bin/google-chrome (including the Ubuntu CI runner).
 
 ## Continuous deployment
 
@@ -52,6 +54,9 @@ offline version without editing the cache name for every commit.
 
 ## Structure
 
+- `src/lessons.de.js` and `src/dictionary.de.js`: German exercise templates, test plans and dictionary entries
+- `src/practice.js`: practice selection, scoring and local review logic
+- `src/school.js` and `src/school.css`: grade 2 navigation and views
 - `src/content.de.js`: curated German word data, topic definitions and UI text
 - `src/game.js`: pure round selection, answer validation, and game state
 - `src/app.js`: DOM rendering, local preferences and best scores
@@ -60,5 +65,5 @@ offline version without editing the cache name for every commit.
 - `scripts/build.mjs`: dependency-free production build
 - `.github/workflows/deploy.yml`: tests, build, and GitHub Pages deployment
 
-The active worksheet vocabulary is defined in one list in `src/content.de.js`. All topic pools are derived from that list. Grade levels change question formats rather than introducing additional vocabulary. For new topics, add the content definition, a pool and a question builder.
+For Wort-Abenteuer only, the active worksheet vocabulary is defined in one list in `src/content.de.js`. All topic pools are derived from that list. Grade levels change question formats rather than introducing additional vocabulary. For new topics, add the content definition, a pool and a question builder.
 The shared round and scoring logic does not need to change. The production build versions the offline cache automatically.

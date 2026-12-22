@@ -184,12 +184,14 @@ function showSummary() {
   focusHeading();
 }
 
+if(location.search === '?words'){
 document.querySelector('.brand').addEventListener('click', event => {
   event.preventDefault();
-  if (game) endRound(); else showHome({ focus: true });
+  if (game) endRound(); else location.href = './' ;
 });
+}
 
-showHome();
+if(location.search === '?words') showHome(); else import('./school.js');
 
 const offlineStatus = document.querySelector('#offline-status');
 const footer = document.querySelector('.footer');

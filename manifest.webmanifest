@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "die schule – Wort-Abenteuer",
+  "name": "die schule – Mathematik und Deutsch",
   "short_name": "die schule",
   "lang": "de-DE",
-  "description": "Deutsch spielerisch üben: 28 Lernwörter zur Auslautverhärtung",
+  "description": "Mathematik und Deutsch spielerisch üben",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

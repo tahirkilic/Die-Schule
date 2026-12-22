@@ -19,7 +19,7 @@ test('service worker precaches all essential local files and serves offline navi
       }
     }}),
     match: async path => cached.get(path),
-    keys: async () => ['die-schule-v2', 'unrelated'],
+    keys: async () => ['die-schule-v3', 'unrelated'],
     delete: async () => { throw Error('Current and unrelated caches must not be deleted'); },
   };
   const self = {
@@ -34,7 +34,7 @@ test('service worker precaches all essential local files and serves offline navi
   let done;
   handlers.install({ waitUntil: promise => { done = promise; } });
   await done;
-  for (const asset of ['./index.html', './src/content.de.js', './src/game.js', './src/app.js', './src/styles.css', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png']) {
+  for (const asset of ['./index.html', './src/school.js', './src/practice.js', './src/lessons.de.js', './src/dictionary.de.js', './src/school.css', './src/content.de.js', './src/game.js', './src/app.js', './src/styles.css', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png']) {
     assert.ok(cached.get(asset), asset);
   }
   handlers.activate({ waitUntil: promise => { done = promise; } });
