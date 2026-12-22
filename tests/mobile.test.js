@@ -43,13 +43,8 @@ function exercise() {
   }
 }
 test('mobile keypad, scoring, both papers and review in Chrome', { skip: !existsSync(chrome) }, async () => {
-  const profile = await mkdtemp(join(tmpdir(), 'school-test-'));
-  const result = Promise.withResolvers();
-  const server = createServer(async (req, res) => {
-    if (req.url.startsWith('/result?')) {
-      result.resolve(decodeURIComponent(req.url.slice(8)));
-      res.end();
-    } else if (req.url === '/') {
+  await runBrowser('mobile-ok', async (req, res) => {
+    if (req.url === '/') {
       res.setHeader('Content-Type', 'text/html');
       res.end(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/src/styles.css">
         <link rel="stylesheet" href="/src/school.css"><div class="subject-label"></div><main id="app"></main>
@@ -58,6 +53,54 @@ test('mobile keypad, scoring, both papers and review in Chrome', { skip: !exists
       res.setHeader('Content-Type', req.url.endsWith('js') ? 'text/javascript' : 'text/css');
       res.end(await readFile('.' + req.url));
     } else res.writeHead(404).end();
+  });
+});
+
+test('Chrome switches releases on reconnect and preserves storage', { skip: !existsSync(chrome) }, async () => {
+  const worker = await readFile('sw.js', 'utf8');
+  let version = 1;
+  await runBrowser('2:kept', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.url === '/sw.js') {
+      res.setHeader('Content-Type', 'text/javascript');
+      res.end(worker.replace(/^const CACHE = .*;$/m, `const CACHE = 'die-schule-test-${version}';`)
+        .replace(/const ASSETS = \[[\s\S]*?\];/, "const ASSETS = ['./index.html', './updates.js'];"));
+    } else if (req.url === '/updates.js') {
+      res.setHeader('Content-Type', 'text/javascript');
+      res.end(await readFile('src/updates.js'));
+    } else if (req.url === '/publish') {
+      version = 2;
+      res.end();
+    } else if (req.url === '/' || req.url === '/index.html') {
+      res.setHeader('Content-Type', 'text/html');
+      res.end(`<!doctype html><script type="module">
+        import { startUpdates } from './updates.js';
+        const workers = navigator.serviceWorker;
+        startUpdates();
+        if (sessionStorage.started) {
+          fetch('/result?' + encodeURIComponent('${version}:' + localStorage.progress));
+        } else {
+          sessionStorage.started = 'yes';
+          localStorage.progress = 'kept';
+          if (!workers.controller) await new Promise(resolve =>
+            workers.addEventListener('controllerchange', resolve, { once: true }));
+          await workers.ready;
+          await fetch('/publish');
+          window.dispatchEvent(new Event('online'));
+        }
+      </script>`);
+    } else res.writeHead(404).end();
+  });
+});
+
+async function runBrowser(expected, handle) {
+  const profile = await mkdtemp(join(tmpdir(), 'school-test-'));
+  const result = Promise.withResolvers();
+  const server = createServer(async (req, res) => {
+    if (req.url.startsWith('/result?')) {
+      result.resolve(decodeURIComponent(req.url.slice(8)));
+      res.end();
+    } else await handle(req, res);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const browser = execFile(
@@ -74,7 +117,7 @@ test('mobile keypad, scoring, both papers and review in Chrome', { skip: !exists
   );
   const timeout = setTimeout(() => result.reject(Error('Browser did not respond')), 30000);
   try {
-    assert.equal(await result.promise, 'mobile-ok');
+    assert.equal(await result.promise, expected);
   } finally {
     clearTimeout(timeout);
     if (browser.exitCode === null && browser.signalCode === null) {
@@ -85,4 +128,4 @@ test('mobile keypad, scoring, both papers and review in Chrome', { skip: !exists
     server.close();
     await rm(profile, { recursive: true, force: true, maxRetries: 3 });
   }
-});
+}

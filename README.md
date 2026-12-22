@@ -52,6 +52,13 @@ automatically generates a content-hashed service worker cache and precache list.
 This ensures changes to the application or learning content produce a fresh
 offline version without editing the cache name for every commit.
 
+The installed app checks for updates on launch, reconnection, foreground return
+and every five minutes while visible and online. Each open app window reloads
+automatically when the new worker takes control after a successful download.
+Saved progress stays on the device. An unfinished round can restart. While
+offline the last installed release remains available. Pages opened before this
+feature shipped may need to be reopened once after the new worker installs.
+
 ## Structure
 
 - `src/lessons.de.js` and `src/dictionary.de.js`: German exercise templates, test plans and dictionary entries
@@ -61,6 +68,7 @@ offline version without editing the cache name for every commit.
 - `src/game.js`: pure round selection, answer validation, and game state
 - `src/app.js`: DOM rendering, local preferences and best scores
 - `src/styles.css`: responsive, touch-friendly layouts
+- `src/updates.js`: update checks and automatic reload
 - `sw.js`: offline service worker and development cache
 - `scripts/build.mjs`: dependency-free production build
 - `.github/workflows/deploy.yml`: tests, build, and GitHub Pages deployment
