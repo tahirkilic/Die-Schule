@@ -1,7 +1,7 @@
 const CACHE = 'die-schule-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './src/styles.css',
-  './src/school.js', './src/practice.js', './src/lessons.de.js', './src/dictionary.de.js', './src/school.css', './src/content.de.js', './src/game.js', './src/app.js', './src/updates.js', './assets/icon-192.png', './assets/icon-512.png',
+  './src/school.js', './src/practice.js', './src/lessons.de.js', './src/dictionary.de.js', './src/school.css', './src/content.de.js', './src/game.js', './src/app.js', './src/updates.js', './assets/schoolhouse-180.png', './assets/schoolhouse-192.png', './assets/schoolhouse-512.png',
 ];
 
 self.addEventListener('install', event => {
