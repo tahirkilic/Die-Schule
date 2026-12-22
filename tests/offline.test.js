@@ -34,7 +34,7 @@ test('service worker precaches all essential local files and serves offline navi
   let done;
   handlers.install({ waitUntil: promise => { done = promise; } });
   await done;
-  for (const asset of ['./index.html', './src/school.js', './src/practice.js', './src/lessons.de.js', './src/dictionary.de.js', './src/school.css', './src/content.de.js', './src/game.js', './src/app.js', './src/updates.js', './src/styles.css', './manifest.webmanifest', './assets/schoolhouse-180.png', './assets/schoolhouse-192.png', './assets/schoolhouse-512.png']) {
+  for (const asset of ['./index.html', './src/school.js', './src/practice.js', './src/lessons.de.js', './src/dictionary.de.js', './src/school.css', './src/content.de.js', './src/game.js', './src/app.js', './src/updates.js', './src/styles.css', './manifest.webmanifest', './assets/house-180.png', './assets/house-192.png', './assets/house-512.png']) {
     assert.ok(cached.get(asset), asset);
   }
   handlers.activate({ waitUntil: promise => { done = promise; } });
