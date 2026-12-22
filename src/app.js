@@ -1,3 +1,4 @@
+import { startUpdates } from './updates.js';
 import { topics, labels, ui } from './content.de.js';
 import { grades, roundSizes, createRound, startGame, submitAnswer, advance, missedQuestions } from './game.js';
 
@@ -196,7 +197,8 @@ if(location.search === '?words') showHome(); else import('./school.js');
 const offlineStatus = document.querySelector('#offline-status');
 const footer = document.querySelector('.footer');
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+  startUpdates();
+  navigator.serviceWorker.ready.then(() => {
     offlineStatus.textContent = labels.onlineReady; footer.classList.add('offline-ready');
   }).catch(() => { offlineStatus.textContent = labels.offlineUnavailable; });
 } else offlineStatus.textContent = labels.offlineUnavailable;
